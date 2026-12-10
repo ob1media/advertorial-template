@@ -4,255 +4,325 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- ============================================================
-  ADVERTORIAL TEMPLATE — ob1media (structure mirrored, content ours)
-  Layout mirrors the reference advertorial anatomy:
-    logo/header bar -> banner -> headline -> byline -> hero image
-    -> story -> enemy/wrong version -> problem -> mechanism
-    -> how it works -> pros/cons -> FAQ -> urgency -> price
-    -> testimonials -> ratings verdict -> final CTA -> footer
-
-  THIS IS A TEMPLATE WITH DUMMY PLACEHOLDER COPY.
-  Nothing in brackets is a claim, a testimonial, or a rating.
-  A real page is filled only through the full chain:
-  research document -> evaluated mechanism -> Brief 2.0 ->
-  graded concept. Every claim, testimonial, rating, price and
-  deadline on a live page must be true and sourced for that offer.
-  No borrowed names, likenesses, quotes, studies or counts. Ever.
-
-  SLOTS TO FILL PER OFFER (search for SLOT):
-    SITE_NAME      logo text ("Template One" — working name)
-    HEADLINE       event/outcome headline, product unnamed up top
-    BYLINE         real author + real date
-    HERO_IMAGE     curiosity-continuous image, never a fake scene
-    BODY sections  story / enemy / problem / mechanism / how it works
-    CTA buttons    HopLink + TID wiring in CONFIG at the bottom
-    TESTIMONIALS   only real, sourced, permissioned quotes
-    RATINGS        only a real, sourced verdict — or delete the block
-    PRICE / URGENCY only the vendor's true current terms — or delete
-    DISCLOSURE     advertorial + affiliate disclosure in the footer
-
-  TRACKING: ad URL carries ?tid=<creative>_<bucket>. Every CTA on
-  the page passes that TID onto the HopLink, so each sale traces
-  to creative + bucket. No tid in URL -> DEFAULT_TID fallback.
+  TEMPLATE ONE — advertorial template (ob1media)
+  Structure, section order, lengths and layout mirror the reference
+  advertorial anatomy section for section. Every word here is dummy
+  placeholder copy in realistic lengths so the page reads at a glance
+  the way a finished page will. Bracketed slots are not claims,
+  testimonials, ratings, prices or quotes.
+  A live page is filled only through the full chain: research
+  document -> evaluated mechanism -> Brief 2.0 -> graded concept.
+  Every claim, testimonial, rating, price and deadline must be true
+  and sourced for that offer, or the block is deleted.
+  No borrowed names, likenesses, quotes, studies, counts, text or
+  images. Tracking: ?tid=<creative>_<bucket> passes onto every CTA.
   ============================================================ -->
 <meta name="robots" content="noindex, nofollow">
 <title>Template One</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: Arial, Helvetica, sans-serif; background: #f4f4f4; color: #1a1a1a; }
-  /* Header bar with logo slot */
-  header { background: #14213d; color: #fff; }
-  .header-inner { max-width: 980px; margin: 0 auto; padding: 16px 20px;
+  body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #222; }
+  /* Header / logo bar */
+  header { border-bottom: 3px solid #111; }
+  .header-inner { max-width: 860px; margin: 0 auto; padding: 14px 20px;
                   display: flex; align-items: center; justify-content: space-between; }
-  .logo { font-size: 26px; font-weight: bold; letter-spacing: .5px; }
-  .logo .accent { color: #fca311; }
-  .nav { font-size: 13px; color: #cfd6e4; text-transform: uppercase; letter-spacing: 1px; }
-  .nav span { margin-left: 18px; }
-  /* Top banner slot */
-  .banner { background: #fca311; color: #14213d; text-align: center;
-            font-weight: bold; font-size: 15px; padding: 10px 16px; }
+  .logo { font-size: 28px; font-weight: 800; letter-spacing: -.5px; color: #111; }
+  .logo .accent { color: #d92323; }
+  .header-stars { color: #f5a623; font-size: 18px; letter-spacing: 2px; }
   /* Article column */
-  main { max-width: 760px; margin: 0 auto; background: #fff; padding: 34px 34px 44px; }
-  .breadcrumb { font-size: 13px; color: #888; margin-bottom: 14px; }
-  h1 { font-size: 36px; line-height: 1.18; margin-bottom: 16px; }
-  .byline { display: flex; align-items: center; gap: 12px; border-top: 1px solid #e5e5e5;
-            border-bottom: 1px solid #e5e5e5; padding: 12px 0; margin-bottom: 22px;
-            font-size: 14px; color: #555; }
-  .avatar { width: 42px; height: 42px; border-radius: 50%; background: #d9dee8;
-            display: flex; align-items: center; justify-content: center; font-size: 11px; color: #667; }
-  .hero, .inline-image { display: flex; align-items: center; justify-content: center;
-            background: #e9edf3; color: #778; font-size: 15px; text-align: center;
-            width: 100%; margin: 0 0 24px; padding: 20px; }
-  .hero { height: 360px; }
-  .inline-image { height: 260px; }
-  h2 { font-size: 26px; line-height: 1.25; margin: 30px 0 12px; }
-  p { font-size: 18px; line-height: 1.65; margin-bottom: 16px; }
-  .cta { display: block; max-width: 560px; margin: 26px auto; text-align: center;
-         background: #1a7f37; color: #fff; text-decoration: none;
-         font-size: 23px; font-weight: bold; line-height: 1.3;
-         padding: 19px 16px; border-radius: 8px; }
-  .cta:active { background: #14662c; }
-  .pros-cons { display: flex; gap: 18px; margin: 20px 0; }
-  .pros-cons > div { flex: 1; border: 1px solid #e0e0e0; border-radius: 8px; padding: 18px; }
-  .pros-cons h3 { font-size: 18px; margin-bottom: 10px; }
-  .pros-cons li { font-size: 16px; line-height: 1.5; margin: 0 0 8px 18px; }
-  .faq h3 { font-size: 19px; margin: 20px 0 6px; }
-  .testimonials { margin: 24px 0; }
-  .testimonial { border: 1px solid #e0e0e0; border-radius: 8px; padding: 18px; margin-bottom: 14px; }
-  .testimonial .who { font-size: 14px; color: #666; margin-top: 10px; }
-  .ratings { border: 2px solid #14213d; border-radius: 8px; padding: 22px; margin: 28px 0; text-align: center; }
-  .ratings .score { font-size: 44px; font-weight: bold; }
-  .ratings .cats { display: flex; justify-content: space-around; margin-top: 16px; flex-wrap: wrap; gap: 12px; }
-  .ratings .cats div { font-size: 14px; color: #444; }
-  .ratings .cats b { display: block; font-size: 22px; color: #1a1a1a; }
-  footer { background: #14213d; color: #aab4c8; font-size: 13px; line-height: 1.6; }
-  .footer-inner { max-width: 760px; margin: 0 auto; padding: 28px 34px; text-align: center; }
+  main { max-width: 800px; margin: 0 auto; padding: 26px 22px 40px; }
+  h1 { font-size: 40px; line-height: 1.16; font-weight: 800; color: #111; margin-bottom: 18px; }
+  .sale-banner { text-align: center; margin: 6px 0 14px; }
+  .sale-banner a { color: #d92323; font-size: 19px; font-weight: bold; text-decoration: underline; }
+  .stars-row { text-align: center; color: #f5a623; font-size: 22px; letter-spacing: 3px; margin-bottom: 16px; }
+  .written-by { font-size: 14px; color: #666; margin-bottom: 6px; }
+  .byline { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+  .avatar { width: 52px; height: 52px; border-radius: 50%; background: #d9dee8; flex: none;
+            display: flex; align-items: center; justify-content: center; font-size: 10px; color: #667; }
+  .byline .name { font-size: 16px; font-weight: bold; color: #111; }
+  .byline .likes { margin-left: auto; font-size: 15px; color: #555; }
+  .byline .likes b { color: #1877f2; }
+  .img { display: flex; align-items: center; justify-content: center; text-align: center;
+         background: linear-gradient(135deg, #dfe6ef, #c3cedd); color: #5a6a80;
+         font-size: 15px; font-weight: bold; letter-spacing: 1px; width: 100%; margin: 0 0 22px; }
+  .img.hero { height: 440px; }
+  .img.wide { height: 380px; }
+  .img.tall { height: 420px; }
+  .caption { text-align: center; font-weight: bold; font-size: 17px; margin: -10px 0 22px; }
+  blockquote { font-style: italic; text-align: center; font-size: 20px; line-height: 1.5;
+               margin: 8px 30px 22px; color: #333; }
+  .attribution { text-align: center; font-size: 16px; color: #555; margin: -12px 0 24px; }
+  p { font-size: 18px; line-height: 1.62; margin-bottom: 18px; }
+  h2 { font-size: 29px; line-height: 1.25; font-weight: 800; color: #111; margin: 32px 0 14px; }
+  .features { list-style: none; margin: 6px 0 22px; }
+  .features li { font-size: 19px; font-weight: bold; padding: 9px 0 9px 36px; position: relative;
+                 border-bottom: 1px solid #eee; }
+  .features li::before { content: "\2713"; position: absolute; left: 4px; color: #1a7f37; font-weight: 800; }
+  .video { position: relative; width: 100%; height: 420px; background: #111; margin: 0 0 24px;
+           display: flex; align-items: center; justify-content: center; }
+  .video .play { width: 84px; height: 84px; border-radius: 50%; background: rgba(217,35,35,.95);
+                 color: #fff; font-size: 34px; display: flex; align-items: center; justify-content: center;
+                 padding-left: 6px; }
+  .video .label { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center;
+                  color: #bbb; font-size: 13px; letter-spacing: 1px; }
+  .steps p, .pros p { margin-bottom: 12px; }
+  .cons-x { color: #d92323; font-weight: 800; }
+  .faq p.q { font-weight: bold; margin-bottom: 4px; }
+  .package { list-style: none; margin: 0 0 20px 6px; }
+  .package li { font-size: 18px; line-height: 1.55; }
+  .testi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 0 0 24px; }
+  .testi { height: 300px; background: linear-gradient(160deg, #eef1f6, #d5dce8); color: #5a6a80;
+           display: flex; align-items: center; justify-content: center; text-align: center;
+           font-size: 14px; font-weight: bold; letter-spacing: 1px; padding: 16px; }
+  .cta-link { display: block; text-align: center; font-size: 20px; font-weight: bold;
+              color: #1155cc; text-decoration: underline; margin: 24px 0; }
+  .cta-big { display: block; text-align: center; background: #1a7f37; color: #fff;
+             text-decoration: none; font-size: 24px; font-weight: 800; line-height: 1.3;
+             padding: 22px 18px; border-radius: 10px; margin: 24px 0 16px;
+             box-shadow: 0 4px 0 #14662c; }
+  .cta-big:active { background: #14662c; }
+  .note { text-align: center; font-size: 16px; font-weight: bold; margin-bottom: 30px; }
+  /* Ratings verdict strip */
+  .ratings { background: #f7f7f7; border: 1px solid #e2e2e2; border-radius: 10px;
+             padding: 28px 24px; text-align: center; margin: 10px 0 8px; }
+  .ratings h3 { font-size: 24px; margin-bottom: 6px; }
+  .ratings .based { font-size: 15px; color: #666; margin-bottom: 14px; }
+  .ratings .score { font-size: 56px; font-weight: 800; line-height: 1; }
+  .ratings .score .stars { color: #f5a623; font-size: 34px; letter-spacing: 3px; vertical-align: middle; }
+  .ratings .verdict { font-size: 20px; font-weight: bold; margin: 8px 0 18px; }
+  .ratings .brand { font-size: 20px; font-weight: 800; margin-bottom: 18px; }
+  .ratings .brand .accent { color: #d92323; }
+  .ratings .cats { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 14px;
+                   border-top: 1px solid #e2e2e2; padding-top: 18px; }
+  .ratings .cats div { font-size: 15px; color: #555; }
+  .ratings .cats b { display: block; font-size: 24px; color: #111; margin-bottom: 2px; }
+  footer { border-top: 1px solid #e5e5e5; color: #888; font-size: 13px; line-height: 1.65; }
+  .footer-inner { max-width: 800px; margin: 0 auto; padding: 26px 22px 36px; text-align: center; }
   @media (max-width: 640px) {
-    main { padding: 24px 18px 36px; }
-    h1 { font-size: 28px; } h2 { font-size: 22px; } p { font-size: 17px; }
-    .nav { display: none; } .pros-cons { flex-direction: column; }
-    .hero { height: 240px; }
+    h1 { font-size: 30px; } h2 { font-size: 24px; } p { font-size: 17px; }
+    .img.hero { height: 300px; } .img.wide, .img.tall { height: 280px; }
+    .video { height: 280px; } .testi { height: 220px; }
+    .cta-big { font-size: 20px; } blockquote { margin: 8px 4px 22px; font-size: 18px; }
   }
 </style>
 </head>
 <body>
 
-<!-- ===== HEADER BAR / LOGO =====
-     SITE_NAME: "Template One" — working name, modify as we go. -->
 <header>
   <div class="header-inner">
     <div class="logo">Template <span class="accent">One</span></div>
-    <nav class="nav"><span>Reviews</span><span>Guides</span><span>Trending</span></nav>
+    <div class="header-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
   </div>
 </header>
 
-<!-- SLOT: TOP BANNER — only a true, current offer term. Delete if none. -->
-<div class="banner">[ TOP BANNER SLOT — only if true for this offer, otherwise delete ]</div>
-
 <main>
-  <div class="breadcrumb">Home &rsaquo; Reviews &rsaquo; [ Category slot ]</div>
+  <!-- 1. News-bait headline, product unnamed -->
+  <h1>[Name Slot] Shakes Up The Industry With A Bold Move To Revolutionize [Category Slot] In America</h1>
 
-  <!-- SLOT: HEADLINE — event/outcome first, product unnamed in the headline -->
-  <h1>[ HEADLINE SLOT — the event or outcome, product named later ]</h1>
+  <!-- 2. Sale banner above the article -->
+  <div class="sale-banner"><a data-door href="#" rel="nofollow noopener">Limited Time Sale: [Offer Term Slot] Off The [Product Name] &gt;&gt;</a></div>
 
-  <!-- SLOT: BYLINE — real author, real date. No invented counts. -->
+  <div class="stars-row">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+
+  <!-- 3. Byline furniture -->
+  <div class="written-by">Written By</div>
   <div class="byline">
-    <div class="avatar">PHOTO</div>
-    <div>By <b>[ Author name slot ]</b><br>[ Date slot ]</div>
+    <div class="avatar">AUTHOR<br>PHOTO</div>
+    <div class="name">[Author Name Slot]</div>
+    <div class="likes"><b>f</b> [like count slot]</div>
   </div>
 
-  <!-- SLOT: HERO IMAGE — curiosity-continuous with the ad -->
-  <div class="hero">[ HERO IMAGE SLOT ]</div>
+  <!-- Hero image -->
+  <div class="img hero">[ HERO IMAGE SLOT ]</div>
 
-  <a class="cta" data-door href="#" rel="nofollow noopener">Check Availability &gt;&gt;</a>
+  <!-- Quote block -->
+  <blockquote>&ldquo;[Quote slot &mdash; a real, sourced quote in the speaker's own words, or this block is deleted. Nothing invented, ever.]&rdquo;</blockquote>
 
-  <!-- ===== BODY SECTION 1: STORY / ORIGIN ===== -->
-  <h2>[ Story section headline slot ]</h2>
-  <p>[ Dummy placeholder copy. The real story section goes here: how this
-      was discovered, in the narrator's voice, built from the research
-      document and Brief 2.0 for the specific offer. No invented people,
-      quotes, companies or events. ]</p>
-  <p>[ Second placeholder paragraph. Specificity lives up front: who this
-      is for, what they already tried, what it cost them. ]</p>
+  <p>[Dummy paragraph at finished length. The opening sets the scene: a familiar name in the category has made a move nobody expected, and the companies that have run this market for years are suddenly scrambling to respond to what comes next.]</p>
 
-  <!-- ===== BODY SECTION 2: THE ENEMY / WRONG VERSION ===== -->
-  <h2>[ The wrong-version section headline slot ]</h2>
-  <p>[ Dummy placeholder copy. Name the incumbent the reader already
-      resents paying for or living with — only with facts that check out.
-      The product is positioned as the correction, not as an object. ]</p>
+  <p><b>[Bold dummy paragraph at finished length. Unlike the traditional option &mdash; expensive, complicated, and full of ongoing costs &mdash; this one promises the same result for a single simple price, with none of the usual strings attached.]</b></p>
 
-  <!-- ===== BODY SECTION 3: THE PROBLEM, CONCRETE ===== -->
-  <h2>[ The problem section headline slot ]</h2>
-  <p>[ Dummy placeholder copy. The concrete nightmare or daily cost,
-      in the reader's own terms, from the research — not invented stats. ]</p>
+  <p>[Dummy origin paragraph at finished length. The company behind it was founded by two experienced specialists who spent years in the field, and they have now launched a device designed to solve the exact problem homeowners complain about most.]</p>
 
-  <div class="inline-image">[ INLINE IMAGE / VIDEO SLOT ]</div>
+  <div class="img wide">[ IMAGE SLOT ]</div>
 
-  <!-- ===== BODY SECTION 4: MECHANISM ===== -->
-  <h2>[ Mechanism section headline slot ]</h2>
-  <p>[ Dummy placeholder copy. The named mechanism from the evaluated
-      mechanism stage. It must close the exact loop the sections above
-      opened — never a new idea introduced cold. ]</p>
+  <p>[Dummy enemy paragraph at finished length. With costs rising and frustrations growing in communities across the country, more and more people are questioning the system they already pay for. The traditional option is costly to install, costly to maintain, and limited in what it actually covers. In fact, [sourced statistic slot &mdash; a real, checkable number with its source, or no number at all] say they are dissatisfied and actively looking for a smarter alternative.]</p>
 
-  <a class="cta" data-door href="#" rel="nofollow noopener">Check Availability &gt;&gt;</a>
+  <p><b>Meet [Product Name]:</b> [the one-line positioning slot &mdash; the solution that addresses the shortcomings of the traditional option with a simpler, smarter approach.]</p>
 
-  <!-- ===== BODY SECTION 5: HOW IT WORKS / EASE ===== -->
-  <h2>[ How-it-works section headline slot ]</h2>
-  <p>[ Dummy placeholder copy. Ease proof: what using it actually looks
-      like, step by step, only as the vendor's real product behaves. ]</p>
+  <p><b>What Sets [Product Name] Apart?</b></p>
+  <ul class="features">
+    <li>[Feature slot one &mdash; the headline saving]</li>
+    <li>[Feature slot two &mdash; quick, simple setup]</li>
+    <li>[Feature slot three &mdash; full coverage claim, sourced]</li>
+    <li>[Feature slot four &mdash; use it from anywhere]</li>
+  </ul>
 
-  <!-- ===== PROS / CONS ===== -->
-  <h2>Pros &amp; Cons</h2>
-  <div class="pros-cons">
-    <div>
-      <h3>Pros</h3>
-      <ul>
-        <li>[ Pro slot — true feature ]</li>
-        <li>[ Pro slot — true feature ]</li>
-        <li>[ Pro slot — true feature ]</li>
-      </ul>
-    </div>
-    <div>
-      <h3>Cons</h3>
-      <ul>
-        <li>[ Con slot — honest limitation ]</li>
-        <li>[ Con slot — honest limitation ]</li>
-      </ul>
-    </div>
+  <p>[Dummy benefit paragraph at finished length. With this in place, you can check in from anywhere in the world, instantly. Whether you are travelling for work or away with family, it alerts you the moment something happens, giving you the power to act immediately.]</p>
+
+  <p>[Dummy benefit paragraph at finished length. And it is more than a monitor &mdash; it is the thing the problem fears most. The wide, clear view captures the details that matter, so you will not miss a thing. It is <i>that</i> effective, offering the peace of mind every homeowner deserves.]</p>
+
+  <div class="img wide">[ IMAGE SLOT ]</div>
+  <div class="caption">[Caption slot &mdash; bold, one line, the ease claim]</div>
+
+  <h2>[Short, punchy benefit headline slot &mdash; and NO ongoing fees!]</h2>
+
+  <div class="img wide">[ IMAGE SLOT ]</div>
+
+  <p>[Dummy ease paragraph at finished length. This device is incredibly easy to set up. All you need is a smartphone, the free app, and a Wi-Fi connection to pair it.]</p>
+  <p>That&rsquo;s it &mdash; [no specialised tools, no technical skills required &mdash; ease slot].</p>
+  <p>[Proof slot &mdash; a real, sourced ease result with its source named, or this paragraph is deleted. No invented studies, no invented counts.]</p>
+  <p>[Dummy closing line for the section. Finally, the result is accessible to everyone, no technical knowledge needed.]</p>
+
+  <!-- Origin / backer story -->
+  <h2>Why Did [Name Slot] Back This Company?</h2>
+
+  <p>[Dummy origin paragraph at finished length. The company was founded and bootstrapped by two seasoned industry experts. While their first prototype proved highly effective, they faced challenges with production and high distribution costs, which slowed their ability to bring the product to market.]</p>
+  <p>[Dummy paragraph at finished length. Determined to share the breakthrough, the founders took their demonstration public &mdash; and within a short time, the response was overwhelming.]</p>
+  <p>[Dummy paragraph at finished length. The response from ordinary homeowners was unlike anything they expected, and support arrived from a direction that changed the company's future.]</p>
+  <p>[Dummy paragraph at finished length. Today, [sourced distribution slot &mdash; a real number or none] have gone out through the official website, and the company's growth has been nothing short of remarkable.]</p>
+
+  <div class="img tall">[ IMAGE SLOT ]</div>
+
+  <blockquote>&ldquo;[Second quote slot &mdash; real and sourced, with the analogy line that repeats as a section headline below. Or deleted.]&rdquo;</blockquote>
+  <div class="attribution">[Name slot], [Date slot]</div>
+
+  <h2>[Total Benefit Slot], Anywhere In The World.</h2>
+
+  <div class="img wide">[ IMAGE SLOT ]</div>
+
+  <h2>Save [Amount Slot] On [Category Slot].</h2>
+  <p>[Dummy price paragraph at finished length. For just [true price slot] and no ongoing fees, this provides complete coverage and protection, saving a fortune on subscriptions and installation. Ditching the traditional system could mean real savings for your family's finances.]</p>
+
+  <!-- Embedded video 1 -->
+  <div class="video"><div class="play">&#9654;</div><div class="label">[ VIDEO SLOT 1 ]</div></div>
+
+  <h2>The [Analogy Slot] Of [Category Slot].</h2>
+  <p>[Dummy paragraph at finished length. The industry has never seen anything like this. It delivers everything the traditional system offers and more, at just a fraction of the cost.]</p>
+
+  <h2>It&rsquo;s The Best Option You Can Find!</h2>
+  <p>[One-line dummy paragraph. Protect what matters most with the best option available today.]</p>
+
+  <!-- Embedded video 2 -->
+  <div class="video"><div class="play">&#9654;</div><div class="label">[ VIDEO SLOT 2 ]</div></div>
+
+  <!-- 3 steps -->
+  <h2>Start Using [Product Name] And Ditch Your [Old System] Now.</h2>
+  <div class="steps">
+    <p>All you have to do is follow these 3 steps to get yours:</p>
+    <p><b>Step 1:</b> Order <a data-door href="#" rel="nofollow noopener">[Product Name]</a> today via the official website, to take advantage of the current offer.</p>
+    <p><b>Step 2:</b> Receive your shipment quickly.</p>
+    <p><b>Step 3:</b> Start using <a data-door href="#" rel="nofollow noopener">[Product Name]</a>.</p>
   </div>
 
-  <!-- ===== TESTIMONIALS — real and sourced only, or delete ===== -->
-  <h2>What People Are Saying</h2>
-  <div class="testimonials">
-    <div class="testimonial">
-      <p>[ TESTIMONIAL SLOT — dummy placeholder. A real, sourced quote
-          with permission goes here on a live page, or this block is deleted. ]</p>
-      <div class="who">[ Name / detail slot ]</div>
-    </div>
-    <div class="testimonial">
-      <p>[ TESTIMONIAL SLOT — dummy placeholder, same rule. ]</p>
-      <div class="who">[ Name / detail slot ]</div>
-    </div>
+  <!-- Pros / cons -->
+  <div class="pros">
+    <p><b>Main pros:</b></p>
+    <p><b>[Pro headline slot]</b> [dummy pro copy at finished length &mdash; what it does, why it matters, in one or two sentences.]</p>
+    <p><b>[Pro headline slot]</b> [dummy pro copy at finished length &mdash; the app or control benefit, stated only as the real product behaves.]</p>
+    <p><b>[Pro headline slot]</b> [dummy pro copy at finished length &mdash; the sensor or detection benefit, sourced.]</p>
+    <p><b>[Pro headline slot]</b> [dummy pro copy at finished length &mdash; the alert benefit, so nothing is ever missed.]</p>
+    <p><b>Cons</b></p>
+    <p><span class="cons-x">X</span> [Single honest con slot &mdash; where it is sold, or a real limitation.]</p>
   </div>
 
-  <!-- ===== FAQ — logistics objections ===== -->
+  <!-- FAQ -->
+  <h2>FAQS</h2>
   <div class="faq">
-    <h2>Frequently Asked Questions</h2>
-    <h3>[ Question slot 1 ]</h3>
-    <p>[ Answer slot — the vendor's true terms. ]</p>
-    <h3>[ Question slot 2 ]</h3>
-    <p>[ Answer slot. ]</p>
-    <h3>[ Question slot 3 ]</h3>
-    <p>[ Answer slot. ]</p>
+    <p class="q">[Question slot one &mdash; does it require any installation?]</p>
+    <p>[Answer slot at finished length &mdash; it works directly out of the box and is simple to use, ready in minutes.]</p>
+    <p class="q">[Question slot two &mdash; does it require batteries to operate?]</p>
+    <p>[Answer slot at finished length &mdash; the true power arrangement, stated plainly.]</p>
+    <p class="q">[Question slot three &mdash; how long does it take to ship once I order?]</p>
+    <p>[Answer slot at finished length &mdash; the vendor's true shipping times, checked on the day the page goes live.]</p>
+    <p class="q">[Question slot four &mdash; what do I get in a package?]</p>
+    <ul class="package">
+      <li>1 x [Item slot]</li>
+      <li>1 x [Item slot]</li>
+      <li>1 x [Item slot]</li>
+      <li>1 x [Item slot]</li>
+      <li>1 x [Item slot]</li>
+    </ul>
   </div>
 
-  <!-- ===== URGENCY / PRICE — true current terms only, or delete ===== -->
-  <h2>[ Should-you-act-now section headline slot ]</h2>
-  <p>[ Dummy placeholder copy. Price, discount and deadline slots are
-      filled only with the vendor's true current terms, checked on the
-      day the page goes live — or this section is deleted. ]</p>
+  <!-- Urgency -->
+  <h2>Should I Buy Now Or Wait?</h2>
+  <p>[Dummy urgency paragraph at finished length. The best time to buy is right now &mdash; only if the current terms are real. With the present offer, the value may not be available for long, and waiting could mean paying significantly more or facing restock delays.]</p>
+  <p>[Dummy urgency paragraph at finished length. If you are serious about improving things, there is no reason to wait. This is the perfect opportunity to invest at a fraction of the usual cost.]</p>
 
-  <a class="cta" data-door href="#" rel="nofollow noopener">Check Availability &gt;&gt;</a>
+  <!-- Testimonials grid -->
+  <h2>What Do Others Think?</h2>
+  <div class="testi-grid">
+    <div class="testi">[ TESTIMONIAL IMAGE SLOT 1<br>real + sourced, or deleted ]</div>
+    <div class="testi">[ TESTIMONIAL IMAGE SLOT 2<br>real + sourced, or deleted ]</div>
+    <div class="testi">[ TESTIMONIAL IMAGE SLOT 3<br>real + sourced, or deleted ]</div>
+    <div class="testi">[ TESTIMONIAL IMAGE SLOT 4<br>real + sourced, or deleted ]</div>
+  </div>
 
-  <!-- ===== RATINGS VERDICT — real sourced score only, or delete ===== -->
+  <!-- Price anchor -->
+  <h2>Why Try [Product Name]?</h2>
+  <p>[Dummy price paragraph at finished length. Traditional systems can cost well over [anchor slot], plus installation and monthly fees. Looking at the features, you would expect to pay at least that.]</p>
+  <p>But it&rsquo;s much, much cheaper!</p>
+  <p>[Dummy price paragraph at finished length. At the moment of writing, you can get one for as little as <b>[true price slot]</b>. If you select the multi-pack, the per-unit price drops further. Usually this pack costs [true anchor slot], reduced for a limited time &mdash; only while those terms are actually live.]</p>
+  <p>[Guarantee slot &mdash; the vendor's true guarantee terms, or this paragraph is deleted. You can try it and then decide if you like it.]</p>
+
+  <a class="cta-link" data-door href="#" rel="nofollow noopener">Click here to claim yours at the current price (if it&rsquo;s still available) &gt;&gt;</a>
+
+  <p>[One-line dummy paragraph. That is a small price to pay for complete peace of mind.]</p>
+
+  <!-- Affordability -->
+  <h2>How Can It Be So Affordable?</h2>
+  <p>[Dummy paragraph at finished length. Because it is sold direct, the middlemen who jack up prices are cut out of the chain entirely.]</p>
+  <p>[Dummy paragraph at finished length. When you buy from a big brand, you are not only paying for the product &mdash; you are paying for their enormous costs as a company.]</p>
+  <p>[Dummy line. Their rent, their salaries, their advertising costs, all of it.]</p>
+
+  <h2>Why Is It Discounted Right Now?</h2>
+  <p>[Dummy paragraph at finished length. It is a common tactic: give a certain number of customers a real discount in exchange for honest reviews and word of mouth.]</p>
+  <p>[Dummy line. The good news is, the link to the current promotion is right here.]</p>
+  <p>[Dummy line. Prices return to normal once demand grows, so order while the terms hold.]</p>
+
+  <a class="cta-link" data-door href="#" rel="nofollow noopener">Click here to claim yours at the current price (if it&rsquo;s still available) &gt;&gt;</a>
+
+  <!-- Exit lock -->
+  <h2>Where Can I Get A Real [Product Name]?</h2>
+  <div class="img wide">[ IMAGE SLOT ]</div>
+  <blockquote>[Italic warning slot &mdash; the real thing matters, avoid imitations.]</blockquote>
+  <p>Get yours from the <a data-door href="#" rel="nofollow noopener">official website here.</a></p>
+  <p><b>As of [date slot]</b> &mdash; [dummy update paragraph at finished length. Ever since it appeared in the media, an incredible amount of buzz has been generated. Due to its popularity, the company is offering a one-time first-buyer discount &mdash; only while that offer is truly live.]</p>
+
+  <a class="cta-big" data-door href="#" rel="nofollow noopener">Click Here To Claim Yours Today + Fast Shipping &rsaquo;</a>
+  <div class="note">NOTE: [Channel slot &mdash; where it is and is not available, stated truthfully.]</div>
+
+  <!-- Ratings verdict strip -->
   <div class="ratings">
-    <div class="score">[ SCORE SLOT ]</div>
-    <div>[ Verdict line slot — only a real, sourced rating, or delete this block ]</div>
+    <h3>Customer Ratings</h3>
+    <div class="based">Average based on [review count slot &mdash; real and sourced, or delete this block]</div>
+    <div class="score">[Score] <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+    <div class="verdict">[Verdict word slot]</div>
+    <div class="brand">Template <span class="accent">One</span></div>
     <div class="cats">
       <div><b>[ - ]</b>Quality</div>
-      <div><b>[ - ]</b>Ease of Use</div>
-      <div><b>[ - ]</b>Value</div>
+      <div><b>[ - ]</b>Easy To Use</div>
+      <div><b>[ - ]</b>Price</div>
       <div><b>[ - ]</b>Support</div>
     </div>
   </div>
-
-  <a class="cta" data-door href="#" rel="nofollow noopener">Check Availability &gt;&gt;</a>
 </main>
 
-<!-- ===== FOOTER ===== -->
 <footer>
   <div class="footer-inner">
-    <!-- SLOT: DISCLOSURE — advertorial + affiliate disclosure, always present -->
-    <p>[ Disclosure slot: this is an advertorial. We may earn a commission
-        if you purchase through links on this page. ]</p>
-    <p>[ Site name slot ] &middot; [ Privacy / Terms / Contact slots ]</p>
+    <p>[Disclosure slot: this is an advertorial. We may earn a commission if you purchase through links on this page.]</p>
+    <p>Template One &middot; [Privacy / Terms / Contact slots]</p>
   </div>
 </footer>
 
 <script>
   /* ============ CONFIG — the only values that change per offer ============ */
   var CONFIG = {
-    /* SLOT: HopLink for this offer. Placeholder only — no offer is
-       wired yet, no link is invented. Format:
-       https://<vendor>.hop.clickbank.net/                          */
     HOPLINK: "PASTE_HOPLINK_HERE",
-
-    /* SLOT: fallback TID for this creative, used only when the ad
-       URL carries no ?tid=. Convention: <creative>_<bucket>.       */
     DEFAULT_TID: "creative-00_bucket-a"
   };
   /* ======================================================================= */
-
   (function () {
     function cleanTid(value) {
       if (!value) return "";
