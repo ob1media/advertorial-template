@@ -1,4 +1,4 @@
-# Advertorial template — how to use it
+# Template One — advertorial template, how to use it
 
 One plain-HTML advertorial template, reused across offers. Structure:
 logo/header bar → banner → headline → byline → hero image → story →
@@ -15,7 +15,7 @@ throughout → footer with disclosure.
   page must be true and sourced for that offer, checked the day it goes
   live. Blocks that cannot be sourced are deleted, not filled.
 - No borrowed names, likenesses, quotes, studies, or counts.
-- Site name/logo slot is in the header, clearly marked, name pending.
+- Site name/logo in the header: "Template One" (working name, modify as we go).
 - Disclosure slot in the footer is always present on a live page.
 
 ## Tracking
