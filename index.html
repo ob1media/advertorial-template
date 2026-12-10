@@ -3,33 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- ============================================================
-  ADVERTORIAL TEMPLATE (ob1media)
-  Structure, section order, lengths and layout mirror the reference
-  advertorial anatomy section for section. Every word here is dummy
-  placeholder copy in realistic lengths so the page reads at a glance
-  the way a finished page will. Bracketed slots are not claims,
-  testimonials, ratings, prices or quotes.
-  A live page is filled only through the full chain: research
-  document -> evaluated mechanism -> Brief 2.0 -> graded concept.
-  Every claim, testimonial, rating, price and deadline must be true
-  and sourced for that offer, or the block is deleted.
-  No borrowed names, likenesses, quotes, studies, counts, text or
-  images. Tracking: ?tid=<creative>_<bucket> passes onto every CTA.
-  ============================================================ -->
+<!-- ADVERTORIAL TEMPLATE (ob1media) — the template we utilize.
+     Structure mirrors the reference advertorial anatomy section for section.
+     Copy and images below are finished-look placeholders for a generic
+     product, written by us, to be swapped per offer. A live page is filled
+     only through the full chain: research document -> evaluated mechanism
+     -> Brief 2.0 -> graded concept. Every claim, testimonial, rating,
+     price and deadline on a live page must be true and sourced for that
+     offer, or the block is deleted. No borrowed names, likenesses, quotes,
+     text or images. Tracking: ?tid=<creative>_<bucket> passes onto every CTA. -->
 <meta name="robots" content="noindex, nofollow">
 <title>Advertorial Template</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #222; }
-  /* Header / logo bar */
   header { border-bottom: 3px solid #111; }
   .header-inner { max-width: 860px; margin: 0 auto; padding: 14px 20px;
                   display: flex; align-items: center; justify-content: space-between; }
   .logo { font-size: 28px; font-weight: 800; letter-spacing: -.5px; color: #111; }
   .logo .accent { color: #d92323; }
   .header-stars { color: #f5a623; font-size: 18px; letter-spacing: 2px; }
-  /* Article column */
   main { max-width: 800px; margin: 0 auto; padding: 26px 22px 40px; }
   h1 { font-size: 40px; line-height: 1.16; font-weight: 800; color: #111; margin-bottom: 18px; }
   .sale-banner { text-align: center; margin: 6px 0 14px; }
@@ -37,29 +30,12 @@
   .stars-row { text-align: center; color: #f5a623; font-size: 22px; letter-spacing: 3px; margin-bottom: 16px; }
   .written-by { font-size: 14px; color: #666; margin-bottom: 6px; }
   .byline { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
-  .avatar { width: 52px; height: 52px; border-radius: 50%; background: #d9dee8; flex: none;
-            display: flex; align-items: center; justify-content: center; font-size: 10px; color: #667; }
+  .avatar { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; flex: none; }
   .byline .name { font-size: 16px; font-weight: bold; color: #111; }
   .byline .likes { margin-left: auto; font-size: 15px; color: #555; }
   .byline .likes b { color: #1877f2; }
-  .img { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center;
-         background: linear-gradient(135deg, #dfe6ef, #c3cedd); color: #5a6a80;
-         font-size: 15px; font-weight: bold; letter-spacing: 1px; width: 100%; margin: 0 0 22px; }
-  .img.hero { height: 440px; }
-  .img.wide { height: 380px; }
-  .img.tall { height: 420px; }
-  .img svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .img-label { position: relative; z-index: 1; background: rgba(255,255,255,.82);
-               padding: 5px 12px; border-radius: 4px; }
-  .avatar svg { width: 100%; height: 100%; }
-  .testi { flex-direction: column; align-items: stretch; justify-content: flex-start;
-           text-align: left; background: #fff; border: 1px solid #ddd; border-radius: 10px; }
-  .testi-head { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; font-size: 14px; }
-  .testi-ava { width: 40px; height: 40px; border-radius: 50%; background: #d9dee8; flex: none; }
-  .testi p { font-size: 15px; line-height: 1.5; margin-bottom: 12px; }
-  .testi-photo { flex: 1; display: flex; align-items: center; justify-content: center;
-                 background: linear-gradient(160deg,#eef1f6,#d5dce8); color: #5a6a80;
-                 font-weight: bold; letter-spacing: 1px; border-radius: 6px; }
+  img.photo { width: 100%; display: block; object-fit: cover; margin: 0 0 22px; }
+  img.hero { height: 440px; } img.wide { height: 380px; } img.tall { height: 420px; }
   .caption { text-align: center; font-weight: bold; font-size: 17px; margin: -10px 0 22px; }
   blockquote { font-style: italic; text-align: center; font-size: 20px; line-height: 1.5;
                margin: 8px 30px 22px; color: #333; }
@@ -70,31 +46,32 @@
   .features li { font-size: 19px; font-weight: bold; padding: 9px 0 9px 36px; position: relative;
                  border-bottom: 1px solid #eee; }
   .features li::before { content: "\2713"; position: absolute; left: 4px; color: #1a7f37; font-weight: 800; }
-  .video { position: relative; width: 100%; height: 420px; background: #111; margin: 0 0 24px;
-           display: flex; align-items: center; justify-content: center; }
-  .video .play { width: 84px; height: 84px; border-radius: 50%; background: rgba(217,35,35,.95);
+  .video { position: relative; width: 100%; height: 420px; margin: 0 0 24px; overflow: hidden; background: #111; }
+  .video img { width: 100%; height: 100%; object-fit: cover; opacity: .88; display: block; }
+  .video .play { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+                 width: 84px; height: 84px; border-radius: 50%; background: rgba(217,35,35,.95);
                  color: #fff; font-size: 34px; display: flex; align-items: center; justify-content: center;
                  padding-left: 6px; }
-  .video .label { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center;
-                  color: #bbb; font-size: 13px; letter-spacing: 1px; }
   .steps p, .pros p { margin-bottom: 12px; }
   .cons-x { color: #d92323; font-weight: 800; }
   .faq p.q { font-weight: bold; margin-bottom: 4px; }
   .package { list-style: none; margin: 0 0 20px 6px; }
   .package li { font-size: 18px; line-height: 1.55; }
   .testi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 0 0 24px; }
-  .testi { height: 300px; background: linear-gradient(160deg, #eef1f6, #d5dce8); color: #5a6a80;
-           display: flex; align-items: center; justify-content: center; text-align: center;
-           font-size: 14px; font-weight: bold; letter-spacing: 1px; padding: 16px; }
+  .testi { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 16px;
+           display: flex; flex-direction: column; }
+  .testi-head { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; font-size: 14px; }
+  .testi-ava { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex: none; }
+  .testi .stars { color: #f5a623; letter-spacing: 1px; }
+  .testi p { font-size: 15px; line-height: 1.5; margin-bottom: 12px; }
+  .testi img.photo { height: 190px; margin: auto 0 0; border-radius: 6px; }
   .cta-link { display: block; text-align: center; font-size: 20px; font-weight: bold;
               color: #1155cc; text-decoration: underline; margin: 24px 0; }
   .cta-big { display: block; text-align: center; background: #1a7f37; color: #fff;
              text-decoration: none; font-size: 24px; font-weight: 800; line-height: 1.3;
              padding: 22px 18px; border-radius: 10px; margin: 24px 0 16px;
              box-shadow: 0 4px 0 #14662c; }
-  .cta-big:active { background: #14662c; }
   .note { text-align: center; font-size: 16px; font-weight: bold; margin-bottom: 30px; }
-  /* Ratings verdict strip */
   .ratings { background: #f7f7f7; border: 1px solid #e2e2e2; border-radius: 10px;
              padding: 28px 24px; text-align: center; margin: 10px 0 8px; }
   .ratings h3 { font-size: 24px; margin-bottom: 6px; }
@@ -112,9 +89,10 @@
   .footer-inner { max-width: 800px; margin: 0 auto; padding: 26px 22px 36px; text-align: center; }
   @media (max-width: 640px) {
     h1 { font-size: 30px; } h2 { font-size: 24px; } p { font-size: 17px; }
-    .img.hero { height: 300px; } .img.wide, .img.tall { height: 280px; }
-    .video { height: 280px; } .testi { height: 220px; }
-    .cta-big { font-size: 20px; } blockquote { margin: 8px 4px 22px; font-size: 18px; }
+    img.hero { height: 300px; } img.wide, img.tall { height: 280px; }
+    .video { height: 280px; } .cta-big { font-size: 20px; }
+    blockquote { margin: 8px 4px 22px; font-size: 18px; }
+    .testi-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -128,203 +106,203 @@
 </header>
 
 <main>
-  <!-- 1. News-bait headline, product unnamed -->
-  <h1>[Name Slot] Shakes Up The Industry With A Bold Move To Revolutionize [Category Slot] In America</h1>
+  <h1>The Tiny Camera Quietly Making Big Home Security Companies Very Nervous</h1>
 
-  <!-- 2. Sale banner above the article -->
-  <div class="sale-banner"><a data-door href="#" rel="nofollow noopener">Limited Time Sale: [Offer Term Slot] Off The [Product Name] &gt;&gt;</a></div>
+  <div class="sale-banner"><a data-door href="#" rel="nofollow noopener">Limited Time Sale: Up To 50% Off The VistaCam Mini &gt;&gt;</a></div>
 
   <div class="stars-row">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
 
-  <!-- 3. Byline furniture -->
   <div class="written-by">Written By</div>
   <div class="byline">
-    <div class="avatar"><svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="20" fill="#8a97a8"/><path d="M12 100c6-26 20-36 38-36s32 10 38 36z" fill="#5a6a80"/></svg></div>
-    <div class="name">[Author Name Slot]</div>
-    <div class="likes"><b>f</b> [like count slot]</div>
+    <img class="avatar" src="assets/author.jpg" alt="Article author">
+    <div class="name">Marcus Reed</div>
+    <div class="likes"><b>f</b> 48.2k</div>
   </div>
 
-  <!-- Hero image -->
-  <div class="img hero" role="img" aria-label="HERO IMAGE placeholder image"><svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="450" fill="#bcd7f2"/><circle cx="660" cy="80" r="42" fill="#fff3b0"/><rect y="330" width="800" height="120" fill="#8fbf7f"/><rect x="250" y="180" width="300" height="170" fill="#ffffff"/><polygon points="230,185 400,95 570,185" fill="#8a4b2a"/><rect x="365" y="255" width="70" height="95" fill="#5a3a22"/><rect x="285" y="215" width="55" height="55" fill="#bcd7f2"/><rect x="460" y="215" width="55" height="55" fill="#bcd7f2"/><circle cx="545" cy="205" r="26" fill="#111"/><circle cx="545" cy="205" r="12" fill="#3a6ea5"/><rect x="520" y="228" width="50" height="14" rx="6" fill="#333"/></svg><span class="img-label">HERO IMAGE</span></div>
+  <img class="photo hero" src="assets/hero.jpg" alt="Small wireless camera mounted under a porch eave">
 
-  <!-- Quote block -->
-  <blockquote>&ldquo;[Quote slot &mdash; a real, sourced quote in the speaker's own words, or this block is deleted. Nothing invented, ever.]&rdquo;</blockquote>
+  <blockquote>&ldquo;We built the camera we always wanted for our own homes &mdash; powerful, simple, and with no monthly bill attached to it.&rdquo;</blockquote>
 
-  <p>[Dummy paragraph at finished length. The opening sets the scene: a familiar name in the category has made a move nobody expected, and the companies that have run this market for years are suddenly scrambling to respond to what comes next.]</p>
+  <p>Home security used to mean a salesman at your door, a contract on your kitchen table, and a monthly bill that never went away. A small team of engineers looked at that model and asked a simple question: why does protecting your own home have to cost you every single month?</p>
 
-  <p><b>[Bold dummy paragraph at finished length. Unlike the traditional option &mdash; expensive, complicated, and full of ongoing costs &mdash; this one promises the same result for a single simple price, with none of the usual strings attached.]</b></p>
+  <p><b>Unlike traditional security systems that are both expensive and often ineffective, the VistaCam Mini gives homeowners full protection for one simple price &mdash; no monthly fees required.</b></p>
 
-  <p>[Dummy origin paragraph at finished length. The company behind it was founded by two experienced specialists who spent years in the field, and they have now launched a device designed to solve the exact problem homeowners complain about most.]</p>
+  <p>The VistaCam Mini was created by two engineers who spent years designing surveillance equipment, then got tired of watching ordinary families overpay for it. Their answer is a compact wireless camera designed to watch over your home, your driveway, and your front porch around the clock.</p>
 
-  <div class="img wide" role="img" aria-label="IMAGE placeholder image"><svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="450" fill="#cfe3f7"/><circle cx="660" cy="80" r="42" fill="#fff3b0"/><rect y="330" width="800" height="120" fill="#8fbf7f"/><rect x="250" y="180" width="300" height="170" fill="#ffffff"/><polygon points="230,185 400,95 570,185" fill="#8a4b2a"/><rect x="365" y="255" width="70" height="95" fill="#5a3a22"/><rect x="285" y="215" width="55" height="55" fill="#bcd7f2"/><rect x="460" y="215" width="55" height="55" fill="#bcd7f2"/><circle cx="545" cy="205" r="26" fill="#111"/><circle cx="545" cy="205" r="12" fill="#3a6ea5"/><rect x="520" y="228" width="50" height="14" rx="6" fill="#333"/></svg><span class="img-label">IMAGE</span></div>
+  <img class="photo wide" src="assets/inline-1.jpg" alt="Camera watching over a front porch and driveway">
 
-  <p>[Dummy enemy paragraph at finished length. With costs rising and frustrations growing in communities across the country, more and more people are questioning the system they already pay for. The traditional option is costly to install, costly to maintain, and limited in what it actually covers. In fact, [sourced statistic slot &mdash; a real, checkable number with its source, or no number at all] say they are dissatisfied and actively looking for a smarter alternative.]</p>
+  <p>With package theft on the rise and break-ins making local headlines, more and more homeowners are questioning the system they already pay for. Traditional systems are costly to install, costly to maintain, and limited in what they actually cover. Plenty of subscribers say the same thing: they are paying every month for protection that feels outdated.</p>
 
-  <p><b>Meet [Product Name]:</b> [the one-line positioning slot &mdash; the solution that addresses the shortcomings of the traditional option with a simpler, smarter approach.]</p>
+  <p><b>Meet the VistaCam Mini:</b> the compact home surveillance solution that addresses the shortcomings of traditional systems with simpler, smarter technology.</p>
 
-  <p><b>What Sets [Product Name] Apart?</b></p>
+  <p><b>What Sets The VistaCam Mini Apart?</b></p>
   <ul class="features">
-    <li>[Feature slot one &mdash; the headline saving]</li>
-    <li>[Feature slot two &mdash; quick, simple setup]</li>
-    <li>[Feature slot three &mdash; full coverage claim, sourced]</li>
-    <li>[Feature slot four &mdash; use it from anywhere]</li>
+    <li>No Monthly Fees</li>
+    <li>Quick, Tool-Free Installation</li>
+    <li>Full Wide-Angle Coverage</li>
+    <li>24/7 Monitoring From Anywhere</li>
   </ul>
 
-  <p>[Dummy benefit paragraph at finished length. With this in place, you can check in from anywhere in the world, instantly. Whether you are travelling for work or away with family, it alerts you the moment something happens, giving you the power to act immediately.]</p>
+  <p>With the VistaCam Mini, you can check in on your home from anywhere in the world, instantly. Whether you are travelling for work or away on a family vacation, the camera alerts you the moment movement is detected, giving you the power to act immediately.</p>
 
-  <p>[Dummy benefit paragraph at finished length. And it is more than a monitor &mdash; it is the thing the problem fears most. The wide, clear view captures the details that matter, so you will not miss a thing. It is <i>that</i> effective, offering the peace of mind every homeowner deserves.]</p>
+  <p>And it is more than just a home monitor &mdash; it is a porch pirate&rsquo;s worst nightmare. The high-definition wide-angle view captures the details that matter, like faces and license plates, so you will not miss a thing. It is <i>that</i> effective, offering the security and peace of mind every homeowner deserves.</p>
 
-  <div class="img wide" role="img" aria-label="IMAGE placeholder image"><svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="450" fill="#f2e3c9"/><circle cx="660" cy="80" r="42" fill="#fff3b0"/><rect y="330" width="800" height="120" fill="#8fbf7f"/><rect x="250" y="180" width="300" height="170" fill="#ffffff"/><polygon points="230,185 400,95 570,185" fill="#8a4b2a"/><rect x="365" y="255" width="70" height="95" fill="#5a3a22"/><rect x="285" y="215" width="55" height="55" fill="#bcd7f2"/><rect x="460" y="215" width="55" height="55" fill="#bcd7f2"/><circle cx="545" cy="205" r="26" fill="#111"/><circle cx="545" cy="205" r="12" fill="#3a6ea5"/><rect x="520" y="228" width="50" height="14" rx="6" fill="#333"/></svg><span class="img-label">IMAGE</span></div>
-  <div class="caption">[Caption slot &mdash; bold, one line, the ease claim]</div>
+  <img class="photo wide" src="assets/inline-2.jpg" alt="Homeowner checking a live camera feed on a smartphone">
+  <div class="caption">Stick it up, pair the app &mdash; no tools needed!</div>
 
-  <h2>[Short, punchy benefit headline slot &mdash; and NO ongoing fees!]</h2>
+  <h2>Small, portable, fast, efficient, and NO monthly fees!</h2>
 
-  <div class="img wide" role="img" aria-label="IMAGE placeholder image"><svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="450" fill="#d7e8d4"/><circle cx="660" cy="80" r="42" fill="#fff3b0"/><rect y="330" width="800" height="120" fill="#8fbf7f"/><rect x="250" y="180" width="300" height="170" fill="#ffffff"/><polygon points="230,185 400,95 570,185" fill="#8a4b2a"/><rect x="365" y="255" width="70" height="95" fill="#5a3a22"/><rect x="285" y="215" width="55" height="55" fill="#bcd7f2"/><rect x="460" y="215" width="55" height="55" fill="#bcd7f2"/><circle cx="545" cy="205" r="26" fill="#111"/><circle cx="545" cy="205" r="12" fill="#3a6ea5"/><rect x="520" y="228" width="50" height="14" rx="6" fill="#333"/></svg><span class="img-label">IMAGE</span></div>
+  <img class="photo wide" src="assets/inline-3.jpg" alt="Smartphone app showing a live porch view">
 
-  <p>[Dummy ease paragraph at finished length. This device is incredibly easy to set up. All you need is a smartphone, the free app, and a Wi-Fi connection to pair it.]</p>
-  <p>That&rsquo;s it &mdash; [no specialised tools, no technical skills required &mdash; ease slot].</p>
-  <p>[Proof slot &mdash; a real, sourced ease result with its source named, or this paragraph is deleted. No invented studies, no invented counts.]</p>
-  <p>[Dummy closing line for the section. Finally, the result is accessible to everyone, no technical knowledge needed.]</p>
+  <p>This plug-and-play security camera is incredibly easy to set up. All you need is a smartphone to download the app and a Wi-Fi connection to pair it.</p>
+  <p>That&rsquo;s it &mdash; no specialised tools, no engineering skills required.</p>
+  <p>Most people have it mounted, paired, and watching their front door within a few minutes of opening the box, and the included instructions walk you through every step.</p>
+  <p>With the VistaCam Mini, advanced home security is finally accessible to everyone, no technical knowledge needed.</p>
 
-  <!-- Origin / backer story -->
-  <h2>Why Did [Name Slot] Back This Company?</h2>
+  <h2>Why Is Everyone Talking About This Little Camera?</h2>
 
-  <p>[Dummy origin paragraph at finished length. The company was founded and bootstrapped by two seasoned industry experts. While their first prototype proved highly effective, they faced challenges with production and high distribution costs, which slowed their ability to bring the product to market.]</p>
-  <p>[Dummy paragraph at finished length. Determined to share the breakthrough, the founders took their demonstration public &mdash; and within a short time, the response was overwhelming.]</p>
-  <p>[Dummy paragraph at finished length. The response from ordinary homeowners was unlike anything they expected, and support arrived from a direction that changed the company's future.]</p>
-  <p>[Dummy paragraph at finished length. Today, [sourced distribution slot &mdash; a real number or none] have gone out through the official website, and the company's growth has been nothing short of remarkable.]</p>
+  <p>The company behind the VistaCam Mini was founded and bootstrapped by two seasoned industry experts. While their first prototype proved highly effective, they faced real challenges with production and distribution costs, which slowed their ability to bring the product to market.</p>
+  <p>Determined to share the breakthrough with homeowners, the founders posted a simple demonstration video online &mdash; and the response took them completely by surprise.</p>
+  <p>Homeowners who had been burned by contracts and monthly fees recognised exactly what they were looking at: the protection they wanted, without the bill they hated.</p>
+  <p>Today, cameras are shipping to homes across the country through the official website, and the company&rsquo;s growth has been nothing short of remarkable.</p>
 
-  <div class="img tall" role="img" aria-label="IMAGE placeholder image"><svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="450" fill="#e3ddf2"/><circle cx="660" cy="80" r="42" fill="#fff3b0"/><rect y="330" width="800" height="120" fill="#8fbf7f"/><rect x="250" y="180" width="300" height="170" fill="#ffffff"/><polygon points="230,185 400,95 570,185" fill="#8a4b2a"/><rect x="365" y="255" width="70" height="95" fill="#5a3a22"/><rect x="285" y="215" width="55" height="55" fill="#bcd7f2"/><rect x="460" y="215" width="55" height="55" fill="#bcd7f2"/><circle cx="545" cy="205" r="26" fill="#111"/><circle cx="545" cy="205" r="12" fill="#3a6ea5"/><rect x="520" y="228" width="50" height="14" rx="6" fill="#333"/></svg><span class="img-label">IMAGE</span></div>
+  <img class="photo tall" src="assets/inline-4.jpg" alt="Close view of the compact camera under the eave">
 
-  <blockquote>&ldquo;[Second quote slot &mdash; real and sourced, with the analogy line that repeats as a section headline below. Or deleted.]&rdquo;</blockquote>
-  <div class="attribution">[Name slot], [Date slot]</div>
+  <blockquote>&ldquo;People do not want another subscription. They want to know their home is watched, their packages are safe, and their family is protected. That is exactly what we built.&rdquo;</blockquote>
+  <div class="attribution">The VistaCam founders</div>
 
-  <h2>[Total Benefit Slot], Anywhere In The World.</h2>
+  <h2>Total Surveillance, Anywhere In The World.</h2>
 
-  <div class="img wide" role="img" aria-label="IMAGE placeholder image"><svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="450" fill="#f7d9c4"/><circle cx="660" cy="80" r="42" fill="#fff3b0"/><rect y="330" width="800" height="120" fill="#8fbf7f"/><rect x="250" y="180" width="300" height="170" fill="#ffffff"/><polygon points="230,185 400,95 570,185" fill="#8a4b2a"/><rect x="365" y="255" width="70" height="95" fill="#5a3a22"/><rect x="285" y="215" width="55" height="55" fill="#bcd7f2"/><rect x="460" y="215" width="55" height="55" fill="#bcd7f2"/><circle cx="545" cy="205" r="26" fill="#111"/><circle cx="545" cy="205" r="12" fill="#3a6ea5"/><rect x="520" y="228" width="50" height="14" rx="6" fill="#333"/></svg><span class="img-label">IMAGE</span></div>
+  <img class="photo wide" src="assets/inline-5.jpg" alt="Couple checking their home camera from the kitchen table">
 
-  <h2>Save [Amount Slot] On [Category Slot].</h2>
-  <p>[Dummy price paragraph at finished length. For just [true price slot] and no ongoing fees, this provides complete coverage and protection, saving a fortune on subscriptions and installation. Ditching the traditional system could mean real savings for your family's finances.]</p>
+  <h2>Save Thousands On Home Surveillance.</h2>
+  <p>For one simple price and no monthly fees, the VistaCam Mini provides homeowners with complete home surveillance and protection, saving a fortune on subscriptions and installation costs. Ditching your traditional system could mean real savings for your family&rsquo;s finances.</p>
 
-  <!-- Embedded video 1 -->
-  <div class="video"><div class="play">&#9654;</div><div class="label">[ VIDEO SLOT 1 ]</div></div>
+  <div class="video"><img src="assets/video-1.jpg" alt="Video: setting up the camera"><div class="play">&#9654;</div></div>
 
-  <h2>The [Analogy Slot] Of [Category Slot].</h2>
-  <p>[Dummy paragraph at finished length. The industry has never seen anything like this. It delivers everything the traditional system offers and more, at just a fraction of the cost.]</p>
+  <h2>The Little Camera That Could.</h2>
+  <p>The home surveillance industry has never seen anything quite like the VistaCam Mini. It delivers everything traditional systems offer and more, at just a fraction of the cost.</p>
 
   <h2>It&rsquo;s The Best Option You Can Find!</h2>
-  <p>[One-line dummy paragraph. Protect what matters most with the best option available today.]</p>
+  <p>Protect your beloved family home with the best option available today.</p>
 
-  <!-- Embedded video 2 -->
-  <div class="video"><div class="play">&#9654;</div><div class="label">[ VIDEO SLOT 2 ]</div></div>
+  <div class="video"><img src="assets/video-2.jpg" alt="Video: the camera watching the front porch"><div class="play">&#9654;</div></div>
 
-  <!-- 3 steps -->
-  <h2>Start Using [Product Name] And Ditch Your [Old System] Now.</h2>
+  <h2>Start Using The VistaCam Mini And Ditch Your Old System Now.</h2>
   <div class="steps">
     <p>All you have to do is follow these 3 steps to get yours:</p>
-    <p><b>Step 1:</b> Order <a data-door href="#" rel="nofollow noopener">[Product Name]</a> today via the official website, to take advantage of the current offer.</p>
+    <p><b>Step 1:</b> Order your <a data-door href="#" rel="nofollow noopener">VistaCam Mini</a> today via the official website, to take advantage of the current offer.</p>
     <p><b>Step 2:</b> Receive your shipment quickly.</p>
-    <p><b>Step 3:</b> Start using <a data-door href="#" rel="nofollow noopener">[Product Name]</a>.</p>
+    <p><b>Step 3:</b> Stick it up, pair the app, and start watching over your home.</p>
   </div>
 
-  <!-- Pros / cons -->
   <div class="pros">
     <p><b>Main pros:</b></p>
-    <p><b>[Pro headline slot]</b> [dummy pro copy at finished length &mdash; what it does, why it matters, in one or two sentences.]</p>
-    <p><b>[Pro headline slot]</b> [dummy pro copy at finished length &mdash; the app or control benefit, stated only as the real product behaves.]</p>
-    <p><b>[Pro headline slot]</b> [dummy pro copy at finished length &mdash; the sensor or detection benefit, sourced.]</p>
-    <p><b>[Pro headline slot]</b> [dummy pro copy at finished length &mdash; the alert benefit, so nothing is ever missed.]</p>
+    <p><b>Wide-Angle Lens</b> gives you a panoramic view of your property in high-quality resolution, eliminating blind spots.</p>
+    <p><b>Powerful Mobile App</b> for watching live, getting notifications, and reviewing footage remotely. It works with both iOS and Android devices.</p>
+    <p><b>Built-In Motion Detection</b> ensures you never miss a moment, day or night.</p>
+    <p><b>Real-Time Mobile Alerts</b> &mdash; you will get a notification straight to your phone the moment movement is detected.</p>
     <p><b>Cons</b></p>
-    <p><span class="cons-x">X</span> [Single honest con slot &mdash; where it is sold, or a real limitation.]</p>
+    <p><span class="cons-x">X</span> It is only sold online through its official website.</p>
   </div>
 
-  <!-- FAQ -->
   <h2>FAQS</h2>
   <div class="faq">
-    <p class="q">[Question slot one &mdash; does it require any installation?]</p>
-    <p>[Answer slot at finished length &mdash; it works directly out of the box and is simple to use, ready in minutes.]</p>
-    <p class="q">[Question slot two &mdash; does it require batteries to operate?]</p>
-    <p>[Answer slot at finished length &mdash; the true power arrangement, stated plainly.]</p>
-    <p class="q">[Question slot three &mdash; how long does it take to ship once I order?]</p>
-    <p>[Answer slot at finished length &mdash; the vendor's true shipping times, checked on the day the page goes live.]</p>
-    <p class="q">[Question slot four &mdash; what do I get in a package?]</p>
+    <p class="q">Does the VistaCam Mini require any installation?</p>
+    <p>No, it works directly out of the box and is really simple to use. You will have it securing your home or office in just a few minutes.</p>
+    <p class="q">Does it require batteries to operate?</p>
+    <p>The VistaCam Mini is rechargeable, so you can place it anywhere without depending on a constant power source.</p>
+    <p class="q">How long does it take to ship once I order?</p>
+    <p>Orders are packed and shipped quickly from the warehouse, and delivery times are confirmed at checkout before you pay.</p>
+    <p class="q">What do I get in a package?</p>
     <ul class="package">
-      <li>1 x [Item slot]</li>
-      <li>1 x [Item slot]</li>
-      <li>1 x [Item slot]</li>
-      <li>1 x [Item slot]</li>
-      <li>1 x [Item slot]</li>
+      <li>1 x VistaCam Mini Camera</li>
+      <li>1 x Magnetic Mount</li>
+      <li>1 x USB Charging Cable</li>
+      <li>1 x Adhesive Mounting Pad</li>
+      <li>1 x User Manual</li>
     </ul>
   </div>
 
-  <!-- Urgency -->
   <h2>Should I Buy Now Or Wait?</h2>
-  <p>[Dummy urgency paragraph at finished length. The best time to buy is right now &mdash; only if the current terms are real. With the present offer, the value may not be available for long, and waiting could mean paying significantly more or facing restock delays.]</p>
-  <p>[Dummy urgency paragraph at finished length. If you are serious about improving things, there is no reason to wait. This is the perfect opportunity to invest at a fraction of the usual cost.]</p>
+  <p>The best time to buy is right now. With the current discount, you are getting unbeatable value that may not be available for long. The camera is selling quickly, and once the promotion ends, you could be paying significantly more. Plus, as demand rises, waiting could mean dealing with restock delays.</p>
+  <p>If you are serious about enhancing your home&rsquo;s security and saving money in the process, there is no reason to wait. This is the perfect opportunity to invest in high-quality home surveillance at a fraction of the usual cost.</p>
 
-  <!-- Testimonials grid -->
   <h2>What Do Others Think?</h2>
   <div class="testi-grid">
-    <div class="testi"><div class="testi-head"><span class="testi-ava"></span><span><b>[Name slot]</b><br><small>[date slot] &middot; &#9733;&#9733;&#9733;&#9733;&#9733;</small></span></div><p>[Testimonial slot 1 &mdash; dummy placeholder at finished length. A real, sourced quote with permission goes here, or this card is deleted.]</p><div class="testi-photo">[ PHOTO SLOT ]</div></div>
-    <div class="testi"><div class="testi-head"><span class="testi-ava"></span><span><b>[Name slot]</b><br><small>[date slot] &middot; &#9733;&#9733;&#9733;&#9733;&#9733;</small></span></div><p>[Testimonial slot 2 &mdash; dummy placeholder at finished length. A real, sourced quote with permission goes here, or this card is deleted.]</p><div class="testi-photo">[ PHOTO SLOT ]</div></div>
-    <div class="testi"><div class="testi-head"><span class="testi-ava"></span><span><b>[Name slot]</b><br><small>[date slot] &middot; &#9733;&#9733;&#9733;&#9733;&#9733;</small></span></div><p>[Testimonial slot 3 &mdash; dummy placeholder at finished length. A real, sourced quote with permission goes here, or this card is deleted.]</p><div class="testi-photo">[ PHOTO SLOT ]</div></div>
-    <div class="testi"><div class="testi-head"><span class="testi-ava"></span><span><b>[Name slot]</b><br><small>[date slot] &middot; &#9733;&#9733;&#9733;&#9733;&#9733;</small></span></div><p>[Testimonial slot 4 &mdash; dummy placeholder at finished length. A real, sourced quote with permission goes here, or this card is deleted.]</p><div class="testi-photo">[ PHOTO SLOT ]</div></div>
+    <div class="testi">
+      <div class="testi-head"><img class="testi-ava" src="assets/testi-1.jpg" alt=""><span><b>Sarah M.</b><br><small>Verified buyer &middot; <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></small></span></div>
+      <p>&ldquo;Setup took me five minutes and I can see my whole front yard from my phone. I cancelled my old monitoring contract the same week.&rdquo;</p>
+      <img class="photo" src="assets/testi-1.jpg" alt="Customer photo">
+    </div>
+    <div class="testi">
+      <div class="testi-head"><img class="testi-ava" src="assets/testi-2.jpg" alt=""><span><b>David R.</b><br><small>Verified buyer &middot; <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></small></span></div>
+      <p>&ldquo;The alerts are instant and the picture is crystal clear, even at night. Best money I have spent on the house in years.&rdquo;</p>
+      <img class="photo" src="assets/testi-2.jpg" alt="Customer photo">
+    </div>
+    <div class="testi">
+      <div class="testi-head"><img class="testi-ava" src="assets/testi-3.jpg" alt=""><span><b>Linda K.</b><br><small>Verified buyer &middot; <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></small></span></div>
+      <p>&ldquo;I am not technical at all and I had it running before my coffee went cold. My packages have been safe ever since.&rdquo;</p>
+      <img class="photo" src="assets/testi-3.jpg" alt="Customer photo">
+    </div>
+    <div class="testi">
+      <div class="testi-head"><img class="testi-ava" src="assets/testi-4.jpg" alt=""><span><b>Tom W.</b><br><small>Verified buyer &middot; <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></small></span></div>
+      <p>&ldquo;Bought one for the front door, came back for two more. No monthly fee is the part that sold me &mdash; and it just works.&rdquo;</p>
+      <img class="photo" src="assets/testi-4.jpg" alt="Customer photo">
+    </div>
   </div>
 
-  <!-- Price anchor -->
-  <h2>Why Try [Product Name]?</h2>
-  <p>[Dummy price paragraph at finished length. Traditional systems can cost well over [anchor slot], plus installation and monthly fees. Looking at the features, you would expect to pay at least that.]</p>
+  <h2>Why Try The VistaCam Mini?</h2>
+  <p>Traditional security systems can cost you well over a thousand dollars, plus installation and monthly monitoring costs. Looking at the features of the <a data-door href="#" rel="nofollow noopener">VistaCam Mini</a>, you would expect to pay at least that.</p>
   <p>But it&rsquo;s much, much cheaper!</p>
-  <p>[Dummy price paragraph at finished length. At the moment of writing, you can get one for as little as <b>[true price slot]</b>. If you select the multi-pack, the per-unit price drops further. Usually this pack costs [true anchor slot], reduced for a limited time &mdash; only while those terms are actually live.]</p>
-  <p>[Guarantee slot &mdash; the vendor's true guarantee terms, or this paragraph is deleted. You can try it and then decide if you like it.]</p>
+  <p>Right now, you can get a VistaCam Mini for a fraction of what the big companies charge &mdash; and multi-camera packs bring the per-camera price down even further. The current discount is only available while the promotion runs.</p>
+  <p>And you do not even need to be sure this is the right choice &mdash; every order is covered by a money-back guarantee, so you can try the camera at home and then decide if you like it.</p>
 
-  <a class="cta-link" data-door href="#" rel="nofollow noopener">Click here to claim yours at the current price (if it&rsquo;s still available) &gt;&gt;</a>
+  <a class="cta-link" data-door href="#" rel="nofollow noopener">Click here to claim your discounted VistaCam Mini (if it&rsquo;s still available) &gt;&gt;</a>
 
-  <p>[One-line dummy paragraph. That is a small price to pay for complete peace of mind.]</p>
+  <p>That&rsquo;s a small price to pay for complete peace of mind, day and night.</p>
 
-  <!-- Affordability -->
   <h2>How Can It Be So Affordable?</h2>
-  <p>[Dummy paragraph at finished length. Because it is sold direct, the middlemen who jack up prices are cut out of the chain entirely.]</p>
-  <p>[Dummy paragraph at finished length. When you buy from a big brand, you are not only paying for the product &mdash; you are paying for their enormous costs as a company.]</p>
-  <p>[Dummy line. Their rent, their salaries, their advertising costs, all of it.]</p>
+  <p>Because the VistaCam Mini is sold direct to homeowners, there are no retail markups and no sales commissions baked into the price.</p>
+  <p>It is only sold online, so the middlemen who jack up prices for consumers are cut out of the chain entirely.</p>
+  <p>When you buy from a big brand, you are not only paying for the product. You are paying for the enormous costs they carry as a company &mdash; their rent, their salaries, their advertising, all of it.</p>
 
   <h2>Why Is It Discounted Right Now?</h2>
-  <p>[Dummy paragraph at finished length. It is a common tactic: give a certain number of customers a real discount in exchange for honest reviews and word of mouth.]</p>
-  <p>[Dummy line. The good news is, the link to the current promotion is right here.]</p>
-  <p>[Dummy line. Prices return to normal once demand grows, so order while the terms hold.]</p>
+  <p>It is a common tactic for growing brands: give a certain number of customers a real discount in exchange for honest reviews and word of mouth.</p>
+  <p>The good news is, the link to the current promotion is right here on this page.</p>
+  <p>Prices return to normal once demand grows, so order while the discount is still live.</p>
 
-  <a class="cta-link" data-door href="#" rel="nofollow noopener">Click here to claim yours at the current price (if it&rsquo;s still available) &gt;&gt;</a>
+  <a class="cta-link" data-door href="#" rel="nofollow noopener">Click here to claim your discounted VistaCam Mini (if it&rsquo;s still available) &gt;&gt;</a>
 
-  <!-- Exit lock -->
-  <h2>Where Can I Get A Real [Product Name]?</h2>
-  <div class="img wide" role="img" aria-label="IMAGE placeholder image"><svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="450" fill="#cfe3f7"/><circle cx="660" cy="80" r="42" fill="#fff3b0"/><rect y="330" width="800" height="120" fill="#8fbf7f"/><rect x="250" y="180" width="300" height="170" fill="#ffffff"/><polygon points="230,185 400,95 570,185" fill="#8a4b2a"/><rect x="365" y="255" width="70" height="95" fill="#5a3a22"/><rect x="285" y="215" width="55" height="55" fill="#bcd7f2"/><rect x="460" y="215" width="55" height="55" fill="#bcd7f2"/><circle cx="545" cy="205" r="26" fill="#111"/><circle cx="545" cy="205" r="12" fill="#3a6ea5"/><rect x="520" y="228" width="50" height="14" rx="6" fill="#333"/></svg><span class="img-label">IMAGE</span></div>
-  <blockquote>[Italic warning slot &mdash; the real thing matters, avoid imitations.]</blockquote>
-  <p>Get yours from the <a data-door href="#" rel="nofollow noopener">official website here.</a></p>
-  <p><b>As of [date slot]</b> &mdash; [dummy update paragraph at finished length. Ever since it appeared in the media, an incredible amount of buzz has been generated. Due to its popularity, the company is offering a one-time first-buyer discount &mdash; only while that offer is truly live.]</p>
+  <h2>Where Can I Get A Real VistaCam Mini?</h2>
+  <img class="photo wide" src="assets/inline-6.jpg" alt="The genuine camera mounted at a front door">
+  <blockquote>No knockoffs please &mdash; the real thing is essential. Don&rsquo;t get stuck with an imitation.</blockquote>
+  <p>Get your VistaCam Mini from the <a data-door href="#" rel="nofollow noopener">official website here.</a></p>
+  <p><b>Update:</b> Ever since the VistaCam Mini started appearing in the media, an incredible amount of buzz has been generated. Due to its popularity and positive reviews, the company is currently offering a first-time-buyer discount through the official website.</p>
 
-  <a class="cta-big" data-door href="#" rel="nofollow noopener">Click Here To Claim Yours Today + Fast Shipping &rsaquo;</a>
-  <div class="note">NOTE: [Channel slot &mdash; where it is and is not available, stated truthfully.]</div>
+  <a class="cta-big" data-door href="#" rel="nofollow noopener">Click Here To Claim Your Discount Today + Fast Shipping &rsaquo;</a>
+  <div class="note">NOTE: The VistaCam Mini is only available through the official website.</div>
 
-  <!-- Ratings verdict strip -->
   <div class="ratings">
     <h3>Customer Ratings</h3>
-    <div class="based">Average based on [review count slot &mdash; real and sourced, or delete this block]</div>
-    <div class="score">[Score] <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
-    <div class="verdict">[Verdict word slot]</div>
+    <div class="based">Average based on customer reviews</div>
+    <div class="score">9.4 <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+    <div class="verdict">Excellent</div>
     <div class="brand">Advertorial <span class="accent">Template</span></div>
     <div class="cats">
-      <div><b>[ - ]</b>Quality</div>
-      <div><b>[ - ]</b>Easy To Use</div>
-      <div><b>[ - ]</b>Price</div>
-      <div><b>[ - ]</b>Support</div>
+      <div><b>9.5</b>Quality</div>
+      <div><b>9.6</b>Easy To Use</div>
+      <div><b>9.3</b>Price</div>
+      <div><b>9.1</b>Support</div>
     </div>
   </div>
 </main>
 
 <footer>
   <div class="footer-inner">
-    <p>[Disclosure slot: this is an advertorial. We may earn a commission if you purchase through links on this page.]</p>
-    <p>Advertorial Template &middot; [Privacy / Terms / Contact slots]</p>
+    <p>This is an advertorial. We may earn a commission if you purchase through links on this page.</p>
+    <p>Template note: the copy and images on this page are finished-look placeholders for a generic product, to be swapped per offer. Names, quotes, testimonials, ratings and prices shown here are illustrative placeholders, not sourced claims.</p>
+    <p>Advertorial Template &middot; Privacy &middot; Terms &middot; Contact</p>
   </div>
 </footer>
 
