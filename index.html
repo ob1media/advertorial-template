@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ============================================================
+  ADVERTORIAL TEMPLATE — ob1media (structure mirrored, content ours)
+  Layout mirrors the reference advertorial anatomy:
+    logo/header bar -> banner -> headline -> byline -> hero image
+    -> story -> enemy/wrong version -> problem -> mechanism
+    -> how it works -> pros/cons -> FAQ -> urgency -> price
+    -> testimonials -> ratings verdict -> final CTA -> footer
+
+  THIS IS A TEMPLATE WITH DUMMY PLACEHOLDER COPY.
+  Nothing in brackets is a claim, a testimonial, or a rating.
+  A real page is filled only through the full chain:
+  research document -> evaluated mechanism -> Brief 2.0 ->
+  graded concept. Every claim, testimonial, rating, price and
+  deadline on a live page must be true and sourced for that offer.
+  No borrowed names, likenesses, quotes, studies or counts. Ever.
+
+  SLOTS TO FILL PER OFFER (search for SLOT):
+    SITE_NAME      logo text (name pending — slot marked in header)
+    HEADLINE       event/outcome headline, product unnamed up top
+    BYLINE         real author + real date
+    HERO_IMAGE     curiosity-continuous image, never a fake scene
+    BODY sections  story / enemy / problem / mechanism / how it works
+    CTA buttons    HopLink + TID wiring in CONFIG at the bottom
+    TESTIMONIALS   only real, sourced, permissioned quotes
+    RATINGS        only a real, sourced verdict — or delete the block
+    PRICE / URGENCY only the vendor's true current terms — or delete
+    DISCLOSURE     advertorial + affiliate disclosure in the footer
+
+  TRACKING: ad URL carries ?tid=<creative>_<bucket>. Every CTA on
+  the page passes that TID onto the HopLink, so each sale traces
+  to creative + bucket. No tid in URL -> DEFAULT_TID fallback.
+  ============================================================ -->
+<meta name="robots" content="noindex, nofollow">
+<title>Advertorial Template</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, Helvetica, sans-serif; background: #f4f4f4; color: #1a1a1a; }
+  /* Header bar with logo slot */
+  header { background: #14213d; color: #fff; }
+  .header-inner { max-width: 980px; margin: 0 auto; padding: 16px 20px;
+                  display: flex; align-items: center; justify-content: space-between; }
+  .logo { font-size: 26px; font-weight: bold; letter-spacing: .5px; }
+  .logo .accent { color: #fca311; }
+  .nav { font-size: 13px; color: #cfd6e4; text-transform: uppercase; letter-spacing: 1px; }
+  .nav span { margin-left: 18px; }
+  /* Top banner slot */
+  .banner { background: #fca311; color: #14213d; text-align: center;
+            font-weight: bold; font-size: 15px; padding: 10px 16px; }
+  /* Article column */
+  main { max-width: 760px; margin: 0 auto; background: #fff; padding: 34px 34px 44px; }
+  .breadcrumb { font-size: 13px; color: #888; margin-bottom: 14px; }
+  h1 { font-size: 36px; line-height: 1.18; margin-bottom: 16px; }
+  .byline { display: flex; align-items: center; gap: 12px; border-top: 1px solid #e5e5e5;
+            border-bottom: 1px solid #e5e5e5; padding: 12px 0; margin-bottom: 22px;
+            font-size: 14px; color: #555; }
+  .avatar { width: 42px; height: 42px; border-radius: 50%; background: #d9dee8;
+            display: flex; align-items: center; justify-content: center; font-size: 11px; color: #667; }
+  .hero, .inline-image { display: flex; align-items: center; justify-content: center;
+            background: #e9edf3; color: #778; font-size: 15px; text-align: center;
+            width: 100%; margin: 0 0 24px; padding: 20px; }
+  .hero { height: 360px; }
+  .inline-image { height: 260px; }
+  h2 { font-size: 26px; line-height: 1.25; margin: 30px 0 12px; }
+  p { font-size: 18px; line-height: 1.65; margin-bottom: 16px; }
+  .cta { display: block; max-width: 560px; margin: 26px auto; text-align: center;
+         background: #1a7f37; color: #fff; text-decoration: none;
+         font-size: 23px; font-weight: bold; line-height: 1.3;
+         padding: 19px 16px; border-radius: 8px; }
+  .cta:active { background: #14662c; }
+  .pros-cons { display: flex; gap: 18px; margin: 20px 0; }
+  .pros-cons > div { flex: 1; border: 1px solid #e0e0e0; border-radius: 8px; padding: 18px; }
+  .pros-cons h3 { font-size: 18px; margin-bottom: 10px; }
+  .pros-cons li { font-size: 16px; line-height: 1.5; margin: 0 0 8px 18px; }
+  .faq h3 { font-size: 19px; margin: 20px 0 6px; }
+  .testimonials { margin: 24px 0; }
+  .testimonial { border: 1px solid #e0e0e0; border-radius: 8px; padding: 18px; margin-bottom: 14px; }
+  .testimonial .who { font-size: 14px; color: #666; margin-top: 10px; }
+  .ratings { border: 2px solid #14213d; border-radius: 8px; padding: 22px; margin: 28px 0; text-align: center; }
+  .ratings .score { font-size: 44px; font-weight: bold; }
+  .ratings .cats { display: flex; justify-content: space-around; margin-top: 16px; flex-wrap: wrap; gap: 12px; }
+  .ratings .cats div { font-size: 14px; color: #444; }
+  .ratings .cats b { display: block; font-size: 22px; color: #1a1a1a; }
+  footer { background: #14213d; color: #aab4c8; font-size: 13px; line-height: 1.6; }
+  .footer-inner { max-width: 760px; margin: 0 auto; padding: 28px 34px; text-align: center; }
+  @media (max-width: 640px) {
+    main { padding: 24px 18px 36px; }
+    h1 { font-size: 28px; } h2 { font-size: 22px; } p { font-size: 17px; }
+    .nav { display: none; } .pros-cons { flex-direction: column; }
+    .hero { height: 240px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER BAR / LOGO SLOT =====
+     SLOT: SITE_NAME — name pending, to be named by the owner.
+     Replace "YOUR SITE NAME" with the chosen name + logo image if any. -->
+<header>
+  <div class="header-inner">
+    <div class="logo">YOUR <span class="accent">SITE NAME</span></div>
+    <nav class="nav"><span>Reviews</span><span>Guides</span><span>Trending</span></nav>
+  </div>
+</header>
+
+<!-- SLOT: TOP BANNER — only a true, current offer term. Delete if none. -->
+<div class="banner">[ TOP BANNER SLOT — only if true for this offer, otherwise delete ]</div>
+
+<main>
+  <div class="breadcrumb">Home &rsaquo; Reviews &rsaquo; [ Category slot ]</div>
+
+  <!-- SLOT: HEADLINE — event/outcome first, product unnamed in the headline -->
+  <h1>[ HEADLINE SLOT — the event or outcome, product named later ]</h1>
+
+  <!-- SLOT: BYLINE — real author, real date. No invented counts. -->
+  <div class="byline">
+    <div class="avatar">PHOTO</div>
+    <div>By <b>[ Author name slot ]</b><br>[ Date slot ]</div>
+  </div>
+
+  <!-- SLOT: HERO IMAGE — curiosity-continuous with the ad -->
+  <div class="hero">[ HERO IMAGE SLOT ]</div>
+
+  <a class="cta" data-door href="#" rel="nofollow noopener">Check Availability &gt;&gt;</a>
+
+  <!-- ===== BODY SECTION 1: STORY / ORIGIN ===== -->
+  <h2>[ Story section headline slot ]</h2>
+  <p>[ Dummy placeholder copy. The real story section goes here: how this
+      was discovered, in the narrator's voice, built from the research
+      document and Brief 2.0 for the specific offer. No invented people,
+      quotes, companies or events. ]</p>
+  <p>[ Second placeholder paragraph. Specificity lives up front: who this
+      is for, what they already tried, what it cost them. ]</p>
+
+  <!-- ===== BODY SECTION 2: THE ENEMY / WRONG VERSION ===== -->
+  <h2>[ The wrong-version section headline slot ]</h2>
+  <p>[ Dummy placeholder copy. Name the incumbent the reader already
+      resents paying for or living with — only with facts that check out.
+      The product is positioned as the correction, not as an object. ]</p>
+
+  <!-- ===== BODY SECTION 3: THE PROBLEM, CONCRETE ===== -->
+  <h2>[ The problem section headline slot ]</h2>
+  <p>[ Dummy placeholder copy. The concrete nightmare or daily cost,
+      in the reader's own terms, from the research — not invented stats. ]</p>
+
+  <div class="inline-image">[ INLINE IMAGE / VIDEO SLOT ]</div>
+
+  <!-- ===== BODY SECTION 4: MECHANISM ===== -->
+  <h2>[ Mechanism section headline slot ]</h2>
+  <p>[ Dummy placeholder copy. The named mechanism from the evaluated
+      mechanism stage. It must close the exact loop the sections above
+      opened — never a new idea introduced cold. ]</p>
+
+  <a class="cta" data-door href="#" rel="nofollow noopener">Check Availability &gt;&gt;</a>
+
+  <!-- ===== BODY SECTION 5: HOW IT WORKS / EASE ===== -->
+  <h2>[ How-it-works section headline slot ]</h2>
+  <p>[ Dummy placeholder copy. Ease proof: what using it actually looks
+      like, step by step, only as the vendor's real product behaves. ]</p>
+
+  <!-- ===== PROS / CONS ===== -->
+  <h2>Pros &amp; Cons</h2>
+  <div class="pros-cons">
+    <div>
+      <h3>Pros</h3>
+      <ul>
+        <li>[ Pro slot — true feature ]</li>
+        <li>[ Pro slot — true feature ]</li>
+        <li>[ Pro slot — true feature ]</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Cons</h3>
+      <ul>
+        <li>[ Con slot — honest limitation ]</li>
+        <li>[ Con slot — honest limitation ]</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===== TESTIMONIALS — real and sourced only, or delete ===== -->
+  <h2>What People Are Saying</h2>
+  <div class="testimonials">
+    <div class="testimonial">
+      <p>[ TESTIMONIAL SLOT — dummy placeholder. A real, sourced quote
+          with permission goes here on a live page, or this block is deleted. ]</p>
+      <div class="who">[ Name / detail slot ]</div>
+    </div>
+    <div class="testimonial">
+      <p>[ TESTIMONIAL SLOT — dummy placeholder, same rule. ]</p>
+      <div class="who">[ Name / detail slot ]</div>
+    </div>
+  </div>
+
+  <!-- ===== FAQ — logistics objections ===== -->
+  <div class="faq">
+    <h2>Frequently Asked Questions</h2>
+    <h3>[ Question slot 1 ]</h3>
+    <p>[ Answer slot — the vendor's true terms. ]</p>
+    <h3>[ Question slot 2 ]</h3>
+    <p>[ Answer slot. ]</p>
+    <h3>[ Question slot 3 ]</h3>
+    <p>[ Answer slot. ]</p>
+  </div>
+
+  <!-- ===== URGENCY / PRICE — true current terms only, or delete ===== -->
+  <h2>[ Should-you-act-now section headline slot ]</h2>
+  <p>[ Dummy placeholder copy. Price, discount and deadline slots are
+      filled only with the vendor's true current terms, checked on the
+      day the page goes live — or this section is deleted. ]</p>
+
+  <a class="cta" data-door href="#" rel="nofollow noopener">Check Availability &gt;&gt;</a>
+
+  <!-- ===== RATINGS VERDICT — real sourced score only, or delete ===== -->
+  <div class="ratings">
+    <div class="score">[ SCORE SLOT ]</div>
+    <div>[ Verdict line slot — only a real, sourced rating, or delete this block ]</div>
+    <div class="cats">
+      <div><b>[ - ]</b>Quality</div>
+      <div><b>[ - ]</b>Ease of Use</div>
+      <div><b>[ - ]</b>Value</div>
+      <div><b>[ - ]</b>Support</div>
+    </div>
+  </div>
+
+  <a class="cta" data-door href="#" rel="nofollow noopener">Check Availability &gt;&gt;</a>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-inner">
+    <!-- SLOT: DISCLOSURE — advertorial + affiliate disclosure, always present -->
+    <p>[ Disclosure slot: this is an advertorial. We may earn a commission
+        if you purchase through links on this page. ]</p>
+    <p>[ Site name slot ] &middot; [ Privacy / Terms / Contact slots ]</p>
+  </div>
+</footer>
+
+<script>
+  /* ============ CONFIG — the only values that change per offer ============ */
+  var CONFIG = {
+    /* SLOT: HopLink for this offer. Placeholder only — no offer is
+       wired yet, no link is invented. Format:
+       https://<vendor>.hop.clickbank.net/                          */
+    HOPLINK: "PASTE_HOPLINK_HERE",
+
+    /* SLOT: fallback TID for this creative, used only when the ad
+       URL carries no ?tid=. Convention: <creative>_<bucket>.       */
+    DEFAULT_TID: "creative-00_bucket-a"
+  };
+  /* ======================================================================= */
+
+  (function () {
+    function cleanTid(value) {
+      if (!value) return "";
+      return String(value).replace(/[^A-Za-z0-9_-]/g, "").slice(0, 100);
+    }
+    var params = new URLSearchParams(window.location.search);
+    var tid = cleanTid(params.get("tid")) || cleanTid(CONFIG.DEFAULT_TID);
+    var configured = CONFIG.HOPLINK &&
+      CONFIG.HOPLINK.indexOf("PASTE_") !== 0 &&
+      /^https:\/\//.test(CONFIG.HOPLINK);
+    var destination = "#";
+    if (configured) {
+      destination = CONFIG.HOPLINK +
+        (CONFIG.HOPLINK.indexOf("?") === -1 ? "?" : "&") +
+        "tid=" + encodeURIComponent(tid);
+    }
+    var doors = document.querySelectorAll("[data-door]");
+    for (var i = 0; i < doors.length; i++) {
+      doors[i].href = destination;
+      if (!configured) {
+        doors[i].addEventListener("click", function (event) { event.preventDefault(); });
+      }
+    }
+  })();
+</script>
+</body>
+</html>
